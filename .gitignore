@@ -11,3 +11,8 @@ logs/*
 !logs/.gitkeep
 
 .env
+
+# Python (uv-managed)
+.venv/
+__pycache__/
+*.pyc
