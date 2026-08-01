@@ -1,0 +1,21 @@
+# Test-only overlay for validating a real proxy-minion pipeline against a
+# device. Not part of the generic control-plane machinery — apply explicitly:
+#   docker compose -f docker-compose.yml -f docker-compose.proxy-test.yml up -d
+# Reversible: `docker compose -f docker-compose.yml -f docker-compose.proxy-test.yml down`
+# undoes everything; nothing here is committed instance data.
+services:
+  master:
+    environment:
+      PYTHON_PACKAGES: saltext.uci-ubus
+      # Bridges whatever host-side secret currently backs the device in the
+      # "test-device-1" slot into the generic name the pillar expects —
+      # swapping which device sits in this slot only means changing this
+      # one line, not the pillar.
+      TEST_DEVICE_1_SALT_AGENT_PASSWORD: ${BORA_SALT_AGENT_PASSWORD}
+      TEST_DEVICE_2_SALT_AGENT_PASSWORD: ${AUTAN_SALT_AGENT_PASSWORD}
+    dns:
+      # If TEST_DNS_SERVER is unset, this resolves to Docker's own embedded
+      # resolver (127.0.0.11) — i.e. identical to not overriding dns: at all.
+      # Set TEST_DNS_SERVER to point this container at a specific resolver
+      # (e.g. the real uplink) without touching host-wide DNS settings.
+      - ${TEST_DNS_SERVER:-127.0.0.11}
