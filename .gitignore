@@ -1,0 +1,13 @@
+# Local test/validation content — never commit real instance data here
+roots/salt/*
+!roots/salt/.gitkeep
+roots/pillar/*
+!roots/pillar/.gitkeep
+
+# Keys and logs are always instance-specific — never commit
+keys/*
+!keys/.gitkeep
+logs/*
+!logs/.gitkeep
+
+.env
